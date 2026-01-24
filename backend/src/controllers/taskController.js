@@ -20,21 +20,26 @@ export const getTask = async (req, res) => {
 
 // update task
 export const updateTask = async (req, res) => {
-  const { id } = req.body;
+  try {
+    const { id } = req.params;
 
-  const task = await Task.findOne({
-    _id: id,
-    user: rew.user._id,
-  });
+    const task = await Task.findOne({
+      _id: id,
+      user: req.user._id,
+    });
 
-  if (!task) {
-    return res.status(404).json({ message: "Task not found" });
+    if (!task) {
+      return res.status(404).json({ message: "Task not found" });
+    }
+
+    task.completed = !task.completed;
+    await task.save();
+
+    res.json(task);
+  } catch (error) {
+    console.error("UPDATE TASK ERROR:", error);
+    res.status(500).json({ message: "Server error while updating task" });
   }
-
-  task.completed = !task.completed;
-  await task.save();
-
-  res.json(task);
 };
 
 // Delete task

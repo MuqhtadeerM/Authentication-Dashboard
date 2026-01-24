@@ -2,9 +2,12 @@ import express from "express";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import taskRoutes from "./routes/taskRoutes.js";
+import cors from "cors";
 
 // creates app instance of express
 const app = express();
+
+app.use(cors());
 
 // middleware
 app.use(express.json());
